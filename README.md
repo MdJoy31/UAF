@@ -1,34 +1,41 @@
 # Uncertainty-Aware Fairness
 
-This repository accompanies the paper. The [experiment notebook](UAF_Experiments.ipynb) presents C1–C4 with executable calculations, saved outputs and explanations of the research questions, methods and findings.
+The [experiment notebook](UAF_Experiments.ipynb) opens with the **JBI manuscript**. For a reading copy with the calculations hidden, download [UAF_Experiments.html](UAF_Experiments.html) and open it in a browser. It contains the same results and three manuscript figures. Some equations in the historical annex may need an internet connection to render.
 
-It includes model and audit settings, protected-group counts, all 12 main tables, all 101 technical-companion tables, and the associated figures. The sections follow the study from audit decisions and source sensitivity through evidence allocation and policy review.
+The JBI analysis asks which records could resolve an inconclusive audit. In the Texas test roster, dividing 2,000 reviews equally raised the chance of passing from 63.73% to 91.21%. In MIMIC-III, the upper bound was 67.53% with 372 new reference deaths, historical rates and 40 comparisons. These estimates depend on the sampling design, the comparison family and the chosen interval rule.
 
-For a reading copy without visible code, download [UAF_Experiments.html](UAF_Experiments.html) and open it in a browser. Expand the companion sections to see their protocols, derivations and exhibits. Equation rendering in the HTML copy may require an internet connection; notebook computation does not.
+## What the JBI cells check
 
-## Run
+| Evidence | Inputs and calculations |
+|---|---|
+| Table 3 and Table S15 | Recompute operating points from three cohort confusion matrices. |
+| C3 · Table 4A and Table S14 | Compare 419 Black and 1,581 White stays with 1,000 per group. Recalculate binomial forecasts at calibration miss rates and test-roster probabilities under sampling without replacement. |
+| C3 · Table 4B and Section S22 | Reconstruct 800 decisions across 100 Texas scenarios from 2,249 archived plan probabilities. Count successful and unsuccessful requests, correct and missed deferrals, and total records requested. |
+| C3 · Table 4C and Tables S18 and S19 | Compare finite-size upper bounds, exact limits and normal limits across 16 scenarios. Evaluate selected quotas with new and retained reference records. |
+| C3 · Figure 3 and Section S8 | Check the 54.31% and 61.12% upper bounds by reconstructing both marginal count distributions and inverting the two tails. |
+| C1 · Algorithm 1 and Section S3 | Recalculate Texas repeat verdicts jointly under binomial sampling. Summarize the reported hospital bootstrap draws. |
+| C2 · Table S41 | Calculate fitted risks and sufficient counts for the sex comparison from reported variance components. |
+| C4 · Sections S6 and S17 | Check net changes for a threshold proposal and matched decision rates for 126 alert additions. The 14 model replacements form a separate experiment. |
 
-Use Python 3.11 in a virtual environment and install the tested dependencies:
+The notebook maps all four questions to the main figures and the supplement's 30 sections and 41 tables. It reproduces selected calculations. The figures are static exhibits. Model fitting, hospital resampling, individual review draws and other reported experiments are outside the scope of these checks.
+
+## Running the calculations
+
+Use Python 3.11 in a virtual environment. Install the pinned dependencies and register a kernel.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m ipykernel install --user --name uaf --display-name "UAF experiments"
 ```
 
-Open the notebook in Jupyter or another notebook editor, select the **UAF experiments** kernel, and choose **Restart Kernel and Run All**. Alternatively, execute it directly:
+Open the notebook in Jupyter, select **UAF experiments**, and run the JBI cells in order through **C4**, stopping before **Historical annex**. The inputs and figures are embedded. The compressed Texas CSV in the Table 4B input cell expands into `jbi_rows`. Its checksum is verified before selection. No clinical database or network connection is required to compute these results.
 
-```bash
-jupyter nbconvert --to notebook --execute UAF_Experiments.ipynb --ExecutePreprocessor.kernel_name=uaf --ExecutePreprocessor.timeout=600 --output UAF_Experiments_rerun.ipynb
-```
+The JBI outputs were calculated separately from the embedded aggregate inputs. The historical outputs are preserved from the earlier release. This edition has not been executed as a complete notebook. [manifest.json](manifest.json) records both scopes and the checksums of the notebook and reading copy.
 
-The notebook is self-contained: aggregate inputs and figures are embedded. After installing the dependencies, execution requires no account, credentials, network connection or external dataset files.
+## Historical annex
 
-## Notebook contents
+The earlier analysis retains its original 12 main tables, 101 technical-companion tables, figures, code and saved results. Its numbering is independent of JBI. In particular, its 160 pilot forecasts concern conclusiveness. Its execution record applies only to that material. The two external audit adapters are documented as recorded results and their implementations are not included.
 
-Running the notebook recalculates exact count-law probabilities, conditional source quantities, an allocation-algorithm example and exact pooled policy decisions. The remaining tables are reconstructed from included aggregate experiment records. Model fits, runtime and memory benchmarks, bootstrap-law results and the two external audit adapters (the Cherian and Candès bootstrap and the Uncertainty Matters wrapper) are provided as recorded results; the adapter code is not included in this repository.
+## Data access and license
 
-[manifest.json](manifest.json) lists the package contents, software environment and notebook checksum. No patient-level data are distributed; access to the original clinical datasets remains subject to their providers' conditions.
-
-## License
-
-The code in this repository is released under the [MIT License](LICENSE).
+This repository distributes aggregate evidence. Access to the underlying [Texas-100X](https://github.com/bargavj/Texas-100X), [eICU](https://physionet.org/content/eicu-crd/2.0/) and [MIMIC-III](https://physionet.org/content/mimiciii/1.4/) records remains subject to the providers' conditions, including credentialed access for the two intensive care datasets. The repository code is released under the [MIT License](LICENSE).
