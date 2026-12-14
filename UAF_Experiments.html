@@ -8002,7 +8002,8 @@ Equal       40   61 to 85   0.000609756    84.58554%   84.60%   87.31%   Open
 <p>Under equal shares, each interval tail receives <code>0.05 / (2 × (G + 1))</code> for G comparisons. Assigning half the allowance to the reference gives each reference tail 0.0125 and each comparison tail <code>0.0125 / G</code>. The resulting narrower reference interval comes at the cost of wider comparison intervals.</p>
 <p>The first two columns use independent binomial counts at the historical rates of 5/26 and 77/372. The predictive columns average over independent Jeffreys posterior distributions for the Black and White miss rates, Beta(5.5, 21.5) and Beta(77.5, 295.5), respectively. Beta-binomial count probabilities replace the binomial weights while the same count pairs qualify for a pass under each rule.</p>
 <p>Assigning half the allowance to the reference raises the pass probability above 80% in both families at the historical rates. Averaging over rate uncertainty leaves both adjusted designs below target, at 34.77% for 40 comparisons and 35.61% for 17. Simultaneous error control requires specifying the family and allocation before collecting the data. The earlier equal-share bound applies only to that allocation.</p>
-<p>Table S4C contrasts 372 newly sampled White deaths with retaining the observed 77 misses. The latter calculation conditions on that specific reference count. With 17 comparisons, the advantage of retention reversed when the assumed Black rate fell by half a percentage point (Section S12).</p></div>
+<p>Table S4C contrasts 372 newly sampled White deaths with retaining the observed 77 misses. The latter calculation conditions on that specific reference count. With 17 comparisons, the advantage of retention reversed when the assumed Black rate fell by half a percentage point (Section S12).
+For 17 comparisons with equal shares, averaging over the Black rate alone gives 23.01% with retained White records and 22.77% with newly sampled White records at the historical rate. With both rates uncertain, Section S12 averages q over the two posterior distributions. This gives a 33.34% upper bound on the average pass probability across all prespecified Black quotas with 372 new White deaths. Individual rate pairs can yield higher probabilities.</p></div>
 <pre id="jbi-quota">Table S19 | Equal miss rates of 77/372, 40 comparisons, 372 new White deaths.
 100,000 new Black deaths: 79.09%. Exact limit: 84.59%.
 Proposition 1 upper bound: 84.60% (Table S18).
@@ -8016,6 +8017,11 @@ Family                             Equal       Half        Equal       Half
 
 Table S4C | 17 comparisons, equal error shares, 9,628 new Black deaths.
 New reference: 57.44%. Retained reference: 87.81%.
+
+Section S12 | 17 comparisons, equal shares, 9,628 new Black deaths.
+Averaging the Black rate only: retained 23.01%, new 22.77%.
+Upper bounds across prespecified Black quotas with 372 new White deaths:
+Fixed White rate: 34.04%. Averaging both rates: 33.34%.
 
 40 comparisons, equal error shares, White rate 77/372, Black rate 5 points higher.
 New Black deaths 8,028  |  New White deaths   372  |  Pass 5.82%
@@ -8037,16 +8043,17 @@ Section S4 | 5,000 deaths per group: at least 80.28% over the specified rate ran
 <div id="jbi-26" class="jbi-text"><p>Both upper bounds fall below 80% for the component rule at these rates. A rule that estimates paired differences within sets uses different information, so these bounds do not apply to Figure 3(c).</p>
 <h2>C1 · Repeating the Texas audit</h2>
 <p>All four comparisons use the same White reference count. The calculation multiplies probabilities of retaining each observed verdict at a given reference count before averaging over that count. For example, with 8,496 White misses, 52 to 112 Asian misses would pass. The observed 111 misses among 540 prolonged stays fall near the upper endpoint.</p>
-<p>The following check uses empirical binomial rates and the recorded counts in Table S15 and the main methods. It evaluates each reference count directly, without the timing optimizations in Algorithm 1. Displayed probabilities round to three decimal places.</p></div>
+<p>The group rows use empirical binomial rates and the counts in Table S15 and the main methods. The Jeffreys calculation adds one half to the historical counts of misses and detections in every group, including the reference. The resulting beta-binomial weights allow uncertainty in the rates while keeping the observed verdicts and group sizes fixed.</p></div>
 <pre id="jbi-repeat">Comparison         Observed           Pass   Inconclusive         Fail
 Asian              Pass                56.974%      43.026%      &lt;0.001%
 Black              Pass               &gt;99.999%      &lt;0.001%      &lt;0.001%
 Native American    Inconclusive        &lt;0.001%     &gt;99.999%      &lt;0.001%
 Other              Pass                80.486%      19.514%      &lt;0.001%
-Probability of any change: 53.80%
+Any change, empirical binomial: 53.80%
+Any change, Jeffreys predictive: 59.82%
 Hospital bootstrap (reported draw count): 72.09%
 </pre>
-<div id="jbi-28" class="jbi-text"><p>At least one verdict changed with probability 53.80% under empirical binomial sampling. The reported hospital bootstrap changed at least one verdict in 7,208 of 9,999 draws (Section S3). Persistent uncertainty in the Native American comparison illustrates why a stable verdict can still leave the gap unresolved.</p>
+<div id="jbi-28" class="jbi-text"><p>At least one verdict changed with probability 53.80% under empirical binomial sampling and 59.82% under Jeffreys predictive sampling. The reported hospital bootstrap changed at least one verdict in 7,208 of 9,999 draws (Section S3). Persistent uncertainty in the Native American comparison illustrates why a stable verdict can still leave the gap unresolved.</p>
 <h2>C2 · Variation between hospitals</h2>
 <p>In Texas, stay-level intervals covered all historical race or ethnicity gaps in 44.83% of hospital resamples (Table S2). Accounting for hospitals changed the Asian and Other verdicts from pass to inconclusive (Table S15). A separate analysis by sex asks how much uncertainty would remain with more outcomes per hospital.</p>
 <p>For one supported hospital, the fitted variance equals hospital variance plus a sampling constant divided by outcomes per sex. The calculation uses Table S41's rounded variance estimates to check a sufficient condition for reversal risk at most 5%. It also evaluates both tails of the fitted Gaussian distribution at 500 outcomes per sex and as the count grows.</p></div>
@@ -8059,7 +8066,7 @@ eICU resamples with zero fitted hospital variance: 46.35%
 <h2>C4 · Reviewing changes to alerts</h2>
 <p>A proposal had to preserve detections in every group and improve weighted benefit, with ten false alerts offsetting one detection. Table S20 compares group thresholds with a global threshold matched on the calibration alert budget. For withheld MIMIC-III rows, the calculation uses only their published combined contribution.</p>
 <p>Each of the 126 proposals added alerts without removing any. The set comprised 90 new pairs, 18 repeats and 18 pairs where changing the threshold in the opposite direction had previously removed alerts.</p>
-<p>Half-review used a pooled simple random sample of half the changed alerts. Scores used a randomized cutoff to match the pooled decision rate. Subtracting errors from that decision rate recovers the reported correct percentages using all proposals, including deferrals (Tables S7 to S9).</p></div>
+<p>Half-review used a pooled simple random sample of half the changed alerts. Review accepted a proposal when all counts allowed by the intervals met both criteria, rejected it when none did and deferred otherwise. Scores used a randomized cutoff to match the pooled decision rate. Subtracting errors from that decision rate recovers the reported correct percentages using all proposals, including deferrals (Tables S7 to S9).</p></div>
 <pre id="jbi-policy">Change in detections: +1. Change in false alerts: -21.
 Weighted benefit change: +3.1.
 Increase in the Black miss rate: 15.4 points.
@@ -8067,7 +8074,8 @@ Rule              Decided    Errors   Correct
 Half review        64.52%     0.19%     64.3%
 Scores             64.52%     0.00%     64.5%
 </pre>
-<div id="jbi-32" class="jbi-text"><p>The threshold change gained one detection overall but lost four among 26 Black deaths. That loss alone violated the preservation criterion. Across the 126 additions, review classified 64.3% correctly and scores classified 64.5% correctly. Pooling masks differences between cohorts under separate cutoffs (Table S9).</p>
+<div id="jbi-32" class="jbi-text"><p>The threshold change gained one detection overall but lost four among 26 Black deaths. That loss alone violated the preservation criterion. Across the 126 additions, review classified 64.3% correctly and scores classified 64.5% correctly. Deferred proposals counted toward the denominator without contributing a correct decision or an error.</p>
+<p>Table S9 also matches decision rates separately within each cohort. In eICU, review misclassified 0.13% of proposals and scores misclassified 3.17%. In MIMIC-III, the error rates were 0.25% for review and 0% for scores. The pooled score cutoff avoided the eICU errors by deciding fewer proposals there.</p>
 <p>The 14 model replacements formed a separate experiment with stratified review. None qualified under the primary criterion, leaving the ability to approve a qualifying replacement untested. These checks use reported summaries and preserve the withheld categories.</p>
 <p><strong>End of the JBI calculations.</strong> The following material has a separate execution history.</p></div>
 <div id="jbi-33" class="jbi-archive"><h1>Historical annex · Earlier experiments and technical companion</h1>

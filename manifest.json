@@ -1,9 +1,9 @@
 {
   "notebook": "UAF_Experiments.ipynb",
-  "notebook_sha256": "a38bc213ddd88a1d4223184e4e2b4241217566b91d641d63371a7ef5dcc91393",
+  "notebook_sha256": "8f5bf7853a26b9c6a37a5a51a10d0243826866602e2df6845dc79be2fa55168c",
   "html": "UAF_Experiments.html",
-  "html_sha256": "dc98b973c4eb68ff0c1b2e37852ba26089c5574a7f5622617759d6a9f6a09184",
-  "readme_sha256": "b785c52f9d10b6c3c4f864a080af9424de62e8e9a468c7ba6607304740190024",
+  "html_sha256": "5880cb04d1b2c812c018cce6be509e28b0e06686bae9801ddd0459f73194d34c",
+  "readme_sha256": "0e84009478b0dd6260528ceb62b8e7c90c7e737e99ca32025288475aee4cab68",
   "cells": 160,
   "full_notebook_rerun": false,
   "jbi": {
