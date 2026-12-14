@@ -1,15 +1,15 @@
 {
   "notebook": "UAF_Experiments.ipynb",
-  "notebook_sha256": "8f5bf7853a26b9c6a37a5a51a10d0243826866602e2df6845dc79be2fa55168c",
+  "notebook_sha256": "9bd02c9a5154da661dc3da21558d3c71335d57a1f0389327519022c3f2e08e1c",
   "html": "UAF_Experiments.html",
-  "html_sha256": "5880cb04d1b2c812c018cce6be509e28b0e06686bae9801ddd0459f73194d34c",
-  "readme_sha256": "0e84009478b0dd6260528ceb62b8e7c90c7e737e99ca32025288475aee4cab68",
-  "cells": 160,
+  "html_sha256": "454f9cf09cdf6ae2dda3ca2d41470057a6f6a863bc15def8d20f5b75f914e0e9",
+  "readme_sha256": "c735e481b864525a23dd569f07dd0475cba811d0ebb60710cabd5b3fa7b997a3",
+  "cells": 32,
   "full_notebook_rerun": false,
   "jbi": {
-    "cells": 33,
+    "cells": 32,
     "code_cells": 12,
-    "validation": "New calculations checked separately on aggregate inputs. Saved output from those checks. Static manuscript figures.",
+    "validation": "Saved outputs from separate aggregate checks. The three manuscript figures are static.",
     "python": "3.11.9",
     "main_figures": 3,
     "supplement_sections_referenced": 30,
@@ -20,30 +20,16 @@
     "texas_available_plans": 2249,
     "texas_scenarios": 100,
     "texas_decisions_checked": 800,
-    "texas_pairwise_comparisons_checked": 300,
+    "texas_pairwise_comparisons_checked": 100,
     "texas_csv_sha256": "39d02a355e993cbcfdbe9497450a4e290f5269248a73a1cc60440afadfa37970",
     "mimic_reference_scenarios": 16,
     "mimic_error_allocation_checks": 4,
     "mimic_predictive_checks": 4,
-    "cluster_bounds_checked": 2
-  },
-  "historical_annex": {
-    "execution": {
-      "elapsed_seconds": 48.5,
-      "cells": 127,
-      "executed_code_cells": 68,
-      "error_outputs": 0,
-      "execution_directory": "fresh temporary directory",
-      "external_files_required": false
-    },
-    "embedded_aggregate_datasets": 57,
-    "main_tables": 12,
-    "companion_tables": 101,
-    "main_figures": 3,
-    "companion_figure_occurrences": 7,
-    "new_result_plots": 3,
-    "tested_python": "3.11.9",
-    "original_notebook_sha256": "91ebff56e9116eec2868389bf733f6935ef0194ee021be276bf64020b2af8d22"
+    "cluster_bounds_checked": 2,
+    "texas_pairwise_comparisons": {
+      "disjoint_85_vs_count_bootstrap": 20,
+      "overlapping_90_vs_count_bootstrap": 80
+    }
   },
   "dependencies": {
     "numpy": "2.4.2",
@@ -55,5 +41,6 @@
     "nbclient": "0.10.4",
     "nbconvert": "7.17.0",
     "ipykernel": "7.2.0"
-  }
+  },
+  "requirements_sha256": "bcea0addd26dcd473bc7de4cf474163348ca188aa7005a5d1f05a051b5029181"
 }
