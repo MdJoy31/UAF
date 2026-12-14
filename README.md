@@ -10,8 +10,9 @@ The JBI analysis asks which records could resolve an inconclusive audit. In the 
 |---|---|
 | Table 3 and Table S15 | Recompute operating points from three cohort confusion matrices. |
 | C3 · Table 4A and Table S14 | Compare 419 Black and 1,581 White stays with 1,000 per group. Recalculate binomial forecasts at calibration miss rates and test-roster probabilities under sampling without replacement. |
+| C3 · Tables S25 and S38 | Replay 320 fixed-budget scenarios under seven rules with totals hidden and known. Binary plan labels yield 4,480 choices and scores without disclosing individual counts or hospital identifiers. |
 | C3 · Table 4B and Section S22 | Reconstruct 800 decisions across 100 Texas scenarios from 2,249 archived plan probabilities. Count successful and unsuccessful requests, correct and missed deferrals, and total records requested. |
-| C3 · Table 4C and Tables S18 and S19 | Compare finite-size upper bounds, exact limits and normal limits across 16 scenarios. Evaluate selected quotas with new and retained reference records. |
+| C3 · Table 4C and Tables S18 and S19 | Show the reference miss counts contributing to the exact limit, the allowance per tail and the upper and normal results across 16 scenarios. Evaluate selected quotas with new and retained reference records. |
 | C3 · Figure 3 and Section S8 | Check the 54.31% and 61.12% upper bounds by reconstructing both marginal count distributions and inverting the two tails. |
 | C1 · Algorithm 1 and Section S3 | Recalculate Texas repeat verdicts jointly under binomial sampling. Summarize the reported hospital bootstrap draws. |
 | C2 · Table S41 | Calculate fitted risks and sufficient counts for the sex comparison from reported variance components. |
